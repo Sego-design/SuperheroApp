@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Avengers Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="heroInfo"></div>
+
+  <header id="mainHeader">
+    <input type="text" id="searchInput" placeholder="Search for a hero..." />
+  </header>
+
+  <div class="gallery" id="heroGallery">
+    <a href="avengers_01.html"><img src="images/avengers_01.jpg" alt="Thor"></a>
+    <a href="avengers_02.html"><img src="images/avengers_02.jpg" alt="Iron-man"></a>
+    <a href="avengers_03.html"><img src="images/avengers_03.jpg" alt="Hulk"></a>
+    <a href="avengers_04.html"><img src="images/avengers_04.jpg" alt="Hawkeye"></a>
+    <a href="avengers_05.html"><img src="images/avengers_05.jpg" alt="Captain-America"></a>
+    <a href="avengers_06.html"><img src="images/avengers_06.jpg" alt="Black-Widow"></a>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const gallery = document.getElementById('heroGallery');
+    const heroCards = gallery.getElementsByTagName('a');
+    const heroInfo = document.getElementById('heroInfo');
+    const header = document.getElementById('mainHeader');
+
+    const heroes = {
+      "thor": {
+        name: "Thor",
+        bio: "God of Thunder from Asgard.",
+        stats: "Strength: 100%, Speed: 80%, Power: 100%"
+      },
+      "iron-man": {
+        name: "Iron Man",
+        bio: "Tony Stark, genius billionaire in a suit.",
+        stats: "Intelligence: 95%, Combat: 85%, Power: 90%"
+      },
+      "hulk": {
+        name: "Hulk",
+        bio: "Bruce Banner, transformed by gamma radiation.",
+        stats: "Strength: 100%, Durability: 95%, Power: 90%"
+      },
+      "black-widow": {
+        name: "Black Widow",
+        bio: "Natasha Romanoff, elite spy and fighter.",
+        stats: "Combat: 95%, Intelligence: 85%, Speed: 70%"
+      },
+      "hawkeye": {
+        name: "Hawkeye",
+        bio: "Clint Barton, master archer.",
+        stats: "Combat: 90%, Intelligence: 70%, Speed: 60%"
+      },
+      "captain-america": {
+        name: "Captain America",
+        bio: "Steve Rogers, super soldier and leader.",
+        stats: "Strength: 85%, Combat: 95%, Speed: 75%"
+      }
+    };
+
+    searchInput.addEventListener('keyup', () => {
+      const filter = searchInput.value.toLowerCase().trim();
+      heroInfo.innerHTML = "";
+
+      let resultsHTML = "";
+      let anyMatch = false;
+
+      for (let card of heroCards) {
+        const altText = card.querySelector('img').alt.toLowerCase();
+        const match = altText.includes(filter);
+        card.style.display = match || filter === "" ? 'inline-block' : 'none';
+
+        if (match && heroes[altText]) {
+          const hero = heroes[altText];
+          resultsHTML += `
+            <div class="hero-details">
+              <h2>${hero.name}</h2>
+              <p>${hero.bio}</p>
+              <p><strong>Stats:</strong> ${hero.stats}</p>
+            </div>
+          `;
+          anyMatch = true;
+        }
+      }
+
+      if (anyMatch && filter !== "") {
+        header.style.display = "none"; // Hide header visually but keep layout
+        heroInfo.innerHTML = `
+          <div id="controls">
+            <button id="resetButton">Home</button>
+          </div>
+          ${resultsHTML}
+        `;
+
+        document.getElementById('resetButton').addEventListener('click', () => {
+          searchInput.value = "";
+          heroInfo.innerHTML = "";
+          header.style.display = "flex"; // Restore header
+          for (let card of heroCards) {
+            card.style.display = 'inline-block';
+          }
+        });
+      } else {
+        heroInfo.innerHTML = "";
+        header.style.visibility = "visible";
+      }
+    });
+  </script>
+</body>
+</html>
